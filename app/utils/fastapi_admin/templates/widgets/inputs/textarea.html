@@ -1,0 +1,193 @@
+<div class="form-group mb-3">
+    <label class="form-label">{{ label }}</label>
+    {% if label=='Location' %}
+    <!-- <input type="text" class="form-control" oninput="placesearch1()"
+    style=" height: 30px;" id="search_input"/> -->
+    <textarea {% if not null %}required{% endif %} class="form-control" name="{{ name }}"
+    placeholder="Share your location" oninput="placesearch1()"
+    {% if disabled %}disabled{% endif %} id="search_input">{{ value }}</textarea>
+
+     {% else %}
+
+    <textarea {% if not null %}required{% endif %} class="form-control" name="{{ name }}"
+              placeholder="{{ placeholder }}"
+              {% if disabled %}disabled{% endif %} id="{{label}}">{{ value }}</textarea>
+              {% endif %}
+    {% if help_text %}
+        <small class="form-hint">
+            {{ help_text }}
+        </small>
+    {% endif %}
+    
+</div>
+{% if label=='Location_Url' %}
+<!-- <script>
+   
+    document.getElementById('Location_Url').addEventListener('input', async function(){
+        var shortUrl = document.getElementById('Location_Url').value;
+    // let response = await fetch(shortUrl, {
+           
+    //         redirect: 'follow'
+    //     });
+    fetch(shortUrl, {
+  mode: 'no-cors'
+})
+  .then(response => {
+    // Check if the response is successful (status 200-299)
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    // Since we're using 'no-cors' mode, we won't be able to access the response body directly
+    console.log('Response status:', response.status);
+  })
+  .catch(error => {
+    // Handle any errors that occurred during the fetch
+    console.error('Fetch error:', error);
+  });
+    });
+    </script> -->
+<script>
+//     document.getElementById('Location_Url').addEventListener('input',function(){
+// var location = document.getElementById('Location_Url').value;
+// var parts = location.split('/');
+
+// // Get the last part of the URL
+// var lastPart = parts.pop();
+// console.log(location)
+
+// //  newLocation = newLocation.replace(/\//g, '%2F');
+
+
+// var xhr = new XMLHttpRequest();
+
+// // // Configure the request
+// xhr.open('GET',`/admin/location/${lastPart}`, true); // Replace 'your_backend_url' with your actual backend URL
+
+// // Set up event handlers
+// xhr.onload = function() {
+//     if (xhr.status >= 200 && xhr.status <= 300) {
+//         // Request was successful, parse the response data
+//         var responseData = JSON.parse(xhr.responseText);
+//         document.getElementById('Locality_Name').value=responseData[0]
+//         document.getElementById('Latitude').value=responseData[1];
+//         document.getElementById('Longitude').value=responseData[2];
+//         // var ok=responseData[0]
+//         // var nok=responseData[1]
+
+       
+    
+
+//         console.log('Data received:', responseData);
+
+//         // Now you can handle the response data as needed
+//     } else {
+//         // Request failed
+//         console.error('Request failed with status:', xhr.status);
+//     }
+// };
+
+// xhr.onerror = function() {
+//     // Request failed
+//     console.error('Request failed');
+// };
+
+// // Send the request
+// xhr.send();
+// });
+
+
+</script>
+{% endif %}
+<script>
+    function placesearch1() {
+  // Apply styles to the pac-container
+  applyStylesToPacContainer(document.querySelector(".pac-container"));
+
+  var autocomplete;
+  autocomplete = new google.maps.places.Autocomplete(
+    document.getElementById("search_input"),
+    {
+      types: ["establishment"],
+      /*componentRestrictions: {
+          country: "USA"
+      }*/
+    }
+  );
+
+  // Event listener for place changed
+  google.maps.event.addListener(autocomplete, "place_changed", function () {
+    var near_place = autocomplete.getPlace();
+    if (near_place.geometry) {
+      var lat = near_place.geometry.location.lat();
+      var lng = near_place.geometry.location.lng();
+      sendToBackend(lat, lng);
+    }
+  });
+
+  // Function to send data to backend
+  function sendToBackend(lat, lng) {
+    var xhr = new XMLHttpRequest();
+    var params = "lat=" + lat + "&lng=" + lng;
+  
+    
+
+    xhr.open("GET", `/admin/dir_user_login?latitude=${lat}&longitude=${lng}`, true);
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState == 4) {
+        if (xhr.status == 200) {
+          s = JSON.parse(xhr.responseText);
+            
+          document.getElementById('Locality_Name').value=s
+        document.getElementById('Latitude').value=lat
+        document.getElementById('Longitude').value=lng
+         
+        
+        } else {
+          console.error("XHR request failed with status:", xhr.status);
+        }
+      }
+    };
+
+    xhr.send();
+  }
+
+  // Function to apply styles to the autocomplete container
+  function applyStylesToPacContainer(pacContainer) {
+    if (pacContainer) {
+      // Add styles for mobile responsiveness
+      if (window.innerWidth <= 768) { // Adjust breakpoint as needed
+        pacContainer.style.width = "none"; // Set width for mobile
+        pacContainer.style.left = "none"; // Center horizontally
+        // pacContainer.style.top = "60%";
+        pacContainer.style.transform = "translateY(-130%)";
+        pacContainer.style.backgroundColor = "white";
+        // Move container down
+      } else {
+        // Reset styles for desktop or larger screens
+        pacContainer.style.width = "none";
+        pacContainer.style.left = "none";
+        pacContainer.style.top = "none";
+        pacContainer.style.backgroundColor = "white";
+      }
+    }
+  }
+
+  // Listen for changes to the DOM and reapply styles when the pac-container is created or updated
+  var observer = new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      if (mutation.target.classList.contains("pac-container")) {
+        applyStylesToPacContainer(mutation.target);
+      }
+    });
+  });
+
+  // Define the options for the observer
+  var observerConfig = { childList: true, subtree: true };
+
+  // Start observing the body for changes
+  observer.observe(document.body, observerConfig);
+}
+</script>
+

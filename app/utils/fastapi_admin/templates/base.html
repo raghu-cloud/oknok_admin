@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>US ADMIN</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler-flags.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler-payments.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler-vendors.min.css">
+    
+    <script
+        src="https://maps.googleapis.com/maps/api/js?v=3.exp&libraries=places&key=AIzaSyDg2_-kNfdYmD5nsMA0LSTUKlQeTKjbVzc"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script src="https://kit.fontawesome.com/65694932fa.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="path/to/virtual-select.min.css">
+
+<script src="path/to/virtual-select.min.js"></script>
+
+    {% if request.app.favicon_url %}
+    <link rel="icon" href="{{ request.app.favicon_url }}">
+    {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/js/tabler.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    {% block head %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T7MFB9RV5E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+        gtag('config', 'G-T7MFB9RV5E');
+    </script>
+    <script defer data-domain="fastapi-admin.long2ice.io" src="https://plausible.long2ice.io/js/plausible.js"></script>
+
+    {% endblock %}
+    <title>{{ title }}</title>
+</head>
+{% block outer_body %}
+
+<body>
+  
+
+    {% block body %}
+    {% endblock %}
+</body>
+{% endblock %}
+
+<div class="modal" id="errorModal" tabindex="-1">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close"  onclick="redirect()"></button>
+        <div class="modal-status bg-danger"></div>
+        <div class="modal-body text-center py-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-danger icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M12 9v2m0 4v.01" />
+            <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+          </svg>
+          <h3>Error</h3>
+
+
+          <div class="text-secondary">{{error_message}}</div>
+        
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+              <div class="col"><a href="#" class="btn btn-danger w-100" data-bs-dismiss="modal">
+                  Cancel
+                </a></div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-status bg-success"></div> <!-- Changed class to bg-success -->
+        <div class="modal-body text-center py-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon mb-2 text-success icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M12 15l2 2l4 -4" />
+            <path d="M20 12v-2a4 4 0 0 0 -4 -4h-2m-1.732 .82l-1.53 1.53l-.518 4.44a2 2 0 0 0 2 2h0a2 2 0 0 0 2 -2l-.518 -4.44l-1.53 -1.53" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          <h3>Success</h3> <!-- Changed text to "Success" -->
+          <div class="text-success">{{success_message}}</div> <!-- Changed class to text-success and placeholder text -->
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+              <div class="col"><a href="#" class="btn btn-success w-100" data-bs-dismiss="modal">
+                  Close <!-- Changed button text to "Close" -->
+                </a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="/static/js/1.js"></script>
+
+<script>
+  
+  //  function getHashtag() {
+    // Create a new XMLHttpRequest object
+    // console.log("Dsfd")
+    // var xhr = new XMLHttpRequest();
+
+    // // Configure the request
+    // xhr.open('GET', 'your_backend_url', true); // Replace 'your_backend_url' with your actual backend URL
+
+    // // Set up event handlers
+    // xhr.onload = function() {
+    //     if (xhr.status >= 200 && xhr.status <script 300) {
+    //         // Request was successful, parse the response data
+    //         var responseData = xhr.responseText;
+    //         console.log('Data received:', responseData);
+
+    //         // Now you can handle the response data as needed
+    //     } else {
+    //         // Request failed
+    //         console.error('Request failed with status:', xhr.status);
+    //     }
+    // };
+
+    // xhr.onerror = function() {
+    //     // Request failed
+    //     console.error('Request failed');
+    // };
+
+    // // Send the request
+    // xhr.send();
+    // }
+    // function getHashtag(select) {
+    //     var selectedOption = select.options[select.selectedIndex];
+    //     var hashtag = selectedOption.textContent; // Get the text of the selected option
+    //     console.log('Selected hashtag:', hashtag);
+    //     var xhr = new XMLHttpRequest();
+
+    // // // Configure the request
+    // xhr.open('GET', `/get_hashtag/${resource}/${hashtag}`, true); // Replace 'your_backend_url' with your actual backend URL
+
+    // // Set up event handlers
+    // xhr.onload = function() {
+    //     if (xhr.status >= 200 && xhr.status <= 300) {
+    //         // Request was successful, parse the response data
+    //         var responseData = xhr.responseText;
+    //         console.log('Data received:', responseData);
+
+    //         // Now you can handle the response data as needed
+    //     } else {
+    //         // Request failed
+    //         console.error('Request failed with status:', xhr.status);
+    //     }
+    // };
+
+    // xhr.onerror = function() {
+    //     // Request failed
+    //     console.error('Request failed');
+    // };
+
+    // // Send the request
+    // xhr.send();
+    //     // Now you can do whatever you want with the selected hashtag
+    // }
+    {% if error_message %}
+        $(document).ready(function () {
+            $('#errorModal').modal('show');
+            $('#errorModal').on('hidden.bs.modal', function () {
+                // Redirect to your desired URL
+                // window.location.href = '{{request.app.admin_path}}/{{resource}}/create';
+            });
+
+        });
+        
+    {% endif %}
+</script>
+<script>
+  {% if success_message %}
+      $(document).ready(function () {
+          $('#successModal').modal('show');
+          $('#successModal').on('hidden.bs.modal', function () {
+              // Redirect to your desired URL
+              // window.location.href = '{{request.app.admin_path}}/{{resource}}/create';
+          });
+
+      });
+      
+  {% endif %}
+</script>
+</html>

@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+{% block page_body %}
+<div class="page-wrapper">
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col-sm-6 col-lg-6">
+    <div class="card">
+        
+        <div class="card-body">
+            <h3 class="card-title">Service Provider</h3>
+            <div id="chart-demo-pie" class="chart-lg"></div>
+        </div>
+    </div>
+    </div>
+    <div class="col-sm-6 col-lg-6">
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">User Stats</h3>
+            <div id="chart-demo-pie-story" class="chart-lg"></div>
+        </div>
+    </div>
+</div>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">Reported Posts</h3>
+            <div id="chart-demo-pie-str" class="chart-lg"></div>
+        </div>
+    </div>
+    
+    </div>
+      </div></div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/libs/apexcharts/dist/apexcharts.min.js" defer></script>
+
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+        // Make an asynchronous request to the API
+        fetch('/get_data')
+            .then(response => response.json())
+            .then(data => {
+                console.log("Data received:", data);
+                // Extract data from the response
+                const active = data.find(item => item.status === 'active').count?data.find(item => item.status === 'active').count:0;
+            const inactive = data.find(item => item.status === 'inactive').count?data.find(item => item.status === 'inactive').count:0;
+
+                // Update the chart with the received data
+                window.ApexCharts && (new ApexCharts(document.getElementById('chart-demo-pie'), {
+                    chart: {
+                        type: "donut",
+                        fontFamily: 'inherit',
+                        height: 240,
+                        sparkline: {
+                            enabled: true
+                        },
+                        animations: {
+                            enabled: true
+                        },
+                    },
+                    
+                    fill: {
+                        opacity: 1,
+                    },
+                    series: [active, inactive],
+                    labels: ["Active", "inactive"],
+                    tooltip: {
+                        theme: 'dark'
+                    },
+                    grid: {
+                        strokeDashArray: 4,
+                    },
+                    colors: ["#2fb344", tabler.getColor("gray-300"), "#d63939"],
+                    legend: {
+                        show: true,
+                        position: 'bottom',
+                        offsetY: 12,
+                        markers: {
+                            width: 10,
+                            height: 10,
+                            radius: 100,
+                        },
+                        itemMargin: {
+                            horizontal: 8,
+                            vertical: 8
+                        },
+                    },
+                    tooltip: {
+                        fillSeriesColor: false
+                    },
+                })).render();
+            })
+            .catch(error => console.error('Error fetching data:', error));});
+    </script>
+
+    {% endblock %}

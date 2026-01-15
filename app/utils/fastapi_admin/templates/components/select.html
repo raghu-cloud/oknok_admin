@@ -1,0 +1,60 @@
+<script>
+    
+    new Choices(el = document.getElementById('{{ id }}'), {
+        classNames: {
+            containerInner: el.className,
+            input: 'form-control',
+            inputCloned: 'form-control-sm',
+            listDropdown: 'dropdown-menu',
+            itemChoice: {
+        className: 'dropdown-item',
+        // Assign the onClick function to the onclick property
+    },
+            activeState: 'show',
+            selectedState: 'active',
+        
+    
+            
+        },
+        shouldSort: true,
+        searchEnabled: true,
+        allowHTML:true,
+
+
+    });
+    function onClickFunction(){
+        console.log("SDfs")
+    }
+//     if(document.getElementById('choices--form-select-category-item-choice-1')){
+//         console.log("Sdf")
+//     document.getElementById('choices--form-select-category-item-choice-1').addEventListener('click',function(){
+//         console.log("SDfsdfdsdsf")
+//         console.log("345h43h4h35hj43h4");
+//     })
+// }
+// //     console.log(el.className)
+   
+//     document.getElementById('{{id}}').addEventListener('click', function() {
+//     console.log('Element clicked!');
+//     handleClick();
+// });
+
+//         // Get all items in the dropdown
+//         const dropdownItems = document.querySelectorAll('.dropdown-item');
+//         dropdownItems.forEach(item => {
+//             // Add click event listener to each item
+//             item.addEventListener('click', function() {
+//                 // Log the item's ID
+//                 console.log('Dropdown item clicked:', this.id);
+//                 // Call a function with the item's ID
+                
+//             });
+//         });
+   
+//     // Add event listeners to dropdown items after Choices.js initializes
+   
+// function handleClick() {
+//     alert('Element was clicked!');
+//     // Additional logic can be added here
+// }
+</script>

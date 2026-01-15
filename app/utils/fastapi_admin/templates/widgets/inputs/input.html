@@ -1,0 +1,123 @@
+<div class="form-group mb-3">
+    <label class="form-label">{{ label }}</label>
+{% if label=='OK_Hashtags' or label=='NOK_Hashtags' or label=='QR URL' or label=='QR image' or label=='Locality_Name' or label=='Latitude' or label=='Longitude' %}
+<input {% if not null %}required{% endif %} type="{{ input_type }}" class="form-control" name="{{ name }}"
+           placeholder="{{ placeholder }}" readonly value="{{ value }}" id="{{label}}">
+           
+           {% else %}
+    <input {% if not null %}required{% endif %} type="{{ input_type }}" class="form-control" name="{{ name }}"
+           placeholder="{{ placeholder }}" {% if disabled %}disabled{% endif %} value="{{ value }}" id="{{label}}">
+           {% endif %}
+           
+    {% if help_text %}
+        <small class="form-hint">
+            {{ help_text }}
+        </small>
+    {% endif %}
+</div>
+
+<script>
+
+
+document.addEventListener('DOMContentLoaded', (event) => {
+    var qrCodeInput = document.getElementById('Qr_Code');
+    console.log(qrCodeInput)
+    var qrUrlInput = document.getElementById('QR URL');
+    var qrUrlImage = document.getElementById('QR image');
+
+
+    if (qrCodeInput && qrUrlInput) {
+        qrCodeInput.addEventListener('input', function() {
+            qrUrlInput.value = `https://dev.oknok.social/qr/${qrCodeInput.value}`;
+            qrUrlImage.value=`https://quickchart.io/qr?text=https://dev.oknok.social/qr/${qrCodeInput.value}&caption=${qrCodeInput.value}`;
+
+        });
+    }
+});
+
+// document.getElementById('enter').addEventListener('click',function(){
+//     var qr_image=document.getElementById('QR URL').value
+//     var xhr = new XMLHttpRequest();
+
+// // // Configure the request
+// xhr.open('GET',`/qr/${qrimage}`, true);
+// xhr.onload = function() {
+//     if (xhr.status >= 200 && xhr.status <= 300) {
+//         // Request was successful, parse the response data
+//         var responseData = JSON.parse(xhr.responseText);
+//         document.getElementById('QR image').value=responseData
+//         // document.getElementById('Locality_Name').value=responseData[0]
+//         // document.getElementById('Latitude').value=responseData[1];
+//         // document.getElementById('Longitude').value=responseData[2];
+//         // var ok=responseData[0]
+//         // var nok=responseData[1]
+
+       
+    
+
+//         console.log('Data received:', responseData);
+
+//         // Now you can handle the response data as needed
+//     } else {
+//         // Request failed
+//         console.error('Request failed with status:', xhr.status);
+//     }
+// };
+
+// xhr.onerror = function() {
+//     // Request failed
+//     console.error('Request failed');
+// };
+
+// // Send the request
+// xhr.send(); // Replace 'your_backend_url' with your actual backend URL
+
+// })
+
+
+
+
+
+</script>
+{% if label=='Location_Url' %}
+<!-- <script>
+    document.getElementById('Location_Url').addEventListener('input',function(){
+var location = document.getElementById('Location_Url').value;
+var xhr = new XMLHttpRequest();
+
+// // Configure the request
+xhr.open('GET',`/location/${location}`, true); // Replace 'your_backend_url' with your actual backend URL
+
+// Set up event handlers
+xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status <= 300) {
+        // Request was successful, parse the response data
+        var responseData = JSON.parse(xhr.responseText);
+        var ok=responseData[0]
+        var nok=responseData[1]
+
+        console.log(ok)
+    
+
+        console.log('Data received:', responseData);
+
+        // Now you can handle the response data as needed
+    } else {
+        // Request failed
+        console.error('Request failed with status:', xhr.status);
+    }
+};
+
+xhr.onerror = function() {
+    // Request failed
+    console.error('Request failed');
+};
+
+// Send the request
+xhr.send();
+});
+
+
+</script> -->
+{% endif %}
+

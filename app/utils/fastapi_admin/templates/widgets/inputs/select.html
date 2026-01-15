@@ -1,0 +1,236 @@
+{% with id = 'form-select-' + name %}
+
+
+    <div class="form-group mb-3">
+        <div class="form-label">{{ label }}</div>
+   {% if value.value %}
+   {% set answer=value.value %}
+   {% else %}
+   {% set answer=value %}
+   {% endif %}
+
+        
+        <select class="form-select hjghjgb" name="{{ name }}" id="{{ id }}" onchange="getHashtag(this)" >
+            {% if label=='qr_code' and answer %}
+            {% for option in options %}
+                <option value="{{option[1] }},{{answer}}" {% if option[1] == answer %}
+                        selected
+                {% endif %} >{{ option[0] }}</option>
+            {% endfor %}
+            {% else %}
+            {% for option in options %}
+                <option value="{{ option[1] }}" {% if option[1] == answer %}
+                        selected
+                {% endif %} >{{ option[0] }}</option>
+            {% endfor %}
+
+            {% endif %}
+        </select>
+      
+       
+
+        <!-- {% if help_text %}
+        {% if id!='form-select-category' %}
+            <div class="mt-2">
+                <small class="form-hint">
+                    {{ help_text }}
+                </small>
+            </div>
+            {% endif %}
+         
+        {% endif %} -->
+    </div>
+    <!-- {% include "components/select.html" %} -->
+    <script>
+        new Choices(el = document.getElementById('{{ id }}'), {
+       classNames: {
+           containerInner: el.className,
+           input: 'form-control',
+           inputCloned: 'form-control-sm',
+           listDropdown: 'dropdown-menu',
+           itemChoice: 'dropdown-item', // No need to nest onclick here
+           activeState: 'show',
+           selectedState: 'active'
+       },
+       shouldSort: true,
+       searchEnabled: true,
+       allowHTML: true,
+      
+   });
+   </script>
+    {% if id=='form-select-category' %}
+    <script>
+        
+    //      function getHashtag(select) {
+    //     var selectedOption = select.options[select.selectedIndex];
+    //     var hashtag = selectedOption.textContent; // Get the text of the selected option
+    //     console.log('Selected hashtag:', hashtag);
+    //     // Now you can do whatever you want with the selected hashtag
+    // }
+     function getHashtag(select) {
+        var selectedOption = select.options[select.selectedIndex];
+        var hashtag = selectedOption.textContent; // Get the text of the selected option
+        console.log('Selected hashtag:', hashtag);
+        var xhr = new XMLHttpRequest();
+
+    // // Configure the request
+    xhr.open('GET',`/admin/get_hashtag/${hashtag}`, true); // Replace 'your_backend_url' with your actual backend URL
+
+    // Set up event handlers
+    xhr.onload = function() {
+        if (xhr.status >= 200 && xhr.status <= 300) {
+            // Request was successful, parse the response data
+            var responseData = JSON.parse(xhr.responseText);
+            var ok=responseData[0]
+            var nok=responseData[1]
+
+            console.log(ok)
+            document.getElementById('OK_Hashtags').value=ok
+            document.getElementById('NOK_Hashtags').value=nok
+
+            console.log('Data received:', responseData);
+
+            // Now you can handle the response data as needed
+        } else {
+            // Request failed
+            console.error('Request failed with status:', xhr.status);
+        }
+    };
+
+    xhr.onerror = function() {
+        // Request failed
+        console.error('Request failed');
+    };
+
+    // Send the request
+    xhr.send();
+        // Now you can do whatever you want with the selected hashtag
+    }
+        
+  var dropdown = document.getElementById("form-select-category");
+    console.log(dropdown)
+    // Get all options within the dropdown
+    var options = dropdown.querySelectorAll("hashtag");
+    console.log(options)
+    // Attach onclick event to each option
+    options.forEach(function(option) {
+        option.addEventListener("click", function() {
+            // Call your function here
+            console.log("Option clicked:", option.value);
+        });
+    });
+
+       
+    //   function gethashtag(){
+    //     console.log("SDf")
+    //   }
+</script>
+
+    <!-- <script>
+        $(document).ready(function() {
+    $('#{{ id }}').select2({
+        theme: 'bootstrap', // Optional theme, you can change or remove this
+        width: '100%', // Optional width, adjust as needed
+        allowHtml: true, // Enable HTML support
+        dropdownCssClass: 'dropdown-menu', // Custom dropdown class
+        placeholder: 'Select an option', // Optional placeholder text
+        minimumResultsForSearch: 0 // Show search box only when options exceed this number
+    });
+
+    // Event listener for when an option is selected
+    $('#{{ id }}').on('select2:select', function (e) {
+        var selectedOption = e.params.data;
+        console.log('Selected option:', selectedOption);
+    });
+});
+</script> -->
+    <!-- <script>
+    
+    new Choices(el = document.getElementById('{{ id }}'), {
+    classNames: {
+        containerInner: el.className,
+        input: 'form-control',
+        inputCloned: 'form-control-sm',
+        listDropdown: 'dropdown-menu',
+        itemChoice: 'dropdown-item', // No need to nest onclick here
+        activeState: 'show',
+        selectedState: 'active'
+    },
+    shouldSort: true,
+    searchEnabled: true,
+    allowHTML: true,
+   
+});
+function handleDropdownItemClick(event) {
+    // Your function logic here
+    console.log("Dropdown item clicked!");
+}
+
+// Find all dropdown items
+var dropdownItems = document.querySelectorAll('.choices__list .dropdown-item');
+console.log(dropdownItems)
+
+// Add click event listener to each dropdown item
+dropdownItems.forEach(function(item) {
+    console.log("sdfdhjfghjdsf")
+    item.addEventListener('click', handleDropdownItemClick);
+});
+// choices.passedElement.addEventListener('choices:render', function(event) {
+//     // Define your onClick function
+//     function onClickFunction(event) {
+//         // Your function logic here
+//         console.log("Dropdown item clicked!");
+//     }
+
+//     // Find all the dropdown items
+//     var dropdownItems = event.detail.choices.itemList;
+
+//     // Add onclick event listener to each dropdown item
+//     dropdownItems.forEach(function(item) {
+//         // The item element is accessible via item.element
+//         item.element.addEventListener('click', onClickFunction);
+//     });
+// });
+
+        function onClickFunction(){
+            console.log("SDfs")
+        }
+        document.getElementById('choices--form-select-category-item-choice-1').addEventListener('click',function(){
+            console.log("SDfsdfdsdsf")
+            console.log("345h43h4h35hj43h4");
+        });
+    //     if(document.getElementById('choices--form-select-category-item-choice-1')){
+    //         console.log("Sdf")
+    //     document.getElementById('choices--form-select-category-item-choice-1').addEventListener('click',function(){
+    //         console.log("SDfsdfdsdsf")
+    //         console.log("345h43h4h35hj43h4");
+    //     })
+    // }
+    // //     console.log(el.className)
+       
+    //     document.getElementById('{{id}}').addEventListener('click', function() {
+    //     console.log('Element clicked!');
+    //     handleClick();
+    // });
+    
+    //         // Get all items in the dropdown
+    //         const dropdownItems = document.querySelectorAll('.dropdown-item');
+    //         dropdownItems.forEach(item => {
+    //             // Add click event listener to each item
+    //             item.addEventListener('click', function() {
+    //                 // Log the item's ID
+    //                 console.log('Dropdown item clicked:', this.id);
+    //                 // Call a function with the item's ID
+                    
+    //             });
+    //         });
+       
+    //     // Add event listeners to dropdown items after Choices.js initializes
+       
+    // function handleClick() {
+    //     alert('Element was clicked!');
+    //     // Additional logic can be added here
+    // }
+    </script> -->
+    {% endif %}
+{% endwith %}
